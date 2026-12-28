@@ -1,7 +1,10 @@
 test:
-	python3 tests/test_registry.py
+	bun test
+
+check:
+	bun build --target=bun --outdir=/tmp/nr-check src/cli.ts && rm -rf /tmp/nr-check
 
 clean:
-	rm -rf __pycache__ registry/__pycache__ tests/__pycache__ build dist *.egg-info
+	rm -rf node_modules /tmp/nr-check
 
-.PHONY: test clean
+.PHONY: test check clean

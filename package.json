@@ -1,0 +1,14 @@
+{
+  "name": "nt-registry",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency Windows NT Binary Registry Hive (regf) reader, .reg/Wine codec, and RealNT <-> Wine sync (Bun/TypeScript).",
+  "bin": {
+    "nt-reg": "./nt-reg"
+  },
+  "scripts": {
+    "test": "bun test",
+    "check": "bun build --target=bun --outdir=/tmp/nr-check src/cli.ts"
+  }
+}
