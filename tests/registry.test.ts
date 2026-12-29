@@ -259,6 +259,8 @@ describe("nt-registry", () => {
       appendFileSync(
         join(wp, "user.reg"),
         '\n[Software\\\\Wine\\\\Direct3D] 1700000001\n"renderer"="vulkan"\n' +
+          '\n[Software\\\\Wow6432Node\\\\Wine\\\\Fonts\\\\External Fonts] 1700000001\n"@Foo"="Z:\\\\foo.ttf"\n' +
+          '\n[Software\\\\Wow6432Node\\\\MyApp32] 1700000001\n"Ok"=dword:00000001\n' +
           '\n[Software\\\\NewWineApp] 1700000001\n"Score"=dword:0000002a\n"Player"="Alice"\n',
       );
       const r3 = syncFromWine(bottleFake, wp);
@@ -268,6 +270,7 @@ describe("nt-registry", () => {
       const pend = getPendingSync(bottleFake);
       expect(pend.has_pending).toBe(true);
       expect(pend.keys).toContain("HKEY_CURRENT_USER\\Software\\NewWineApp");
+      expect(pend.keys).toContain("HKEY_CURRENT_USER\\Software\\Wow6432Node\\MyApp32");
       expect(pend.keys.some((k) => k.toLowerCase().includes("\\wine"))).toBe(false);
 
       const [ptree] = parseWinReg(readFileSync(pend.path!));

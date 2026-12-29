@@ -45,6 +45,9 @@ const ROOT_ALIASES: Record<string, string> = {
 export const SYNC_DENY_PREFIXES = [
   "hkey_current_user\\software\\wine",
   "hkey_current_user\\software\\classes",
+  "hkey_current_user\\software\\wow6432node\\wine",
+  "hkey_current_user\\software\\wow6432node\\classes",
+  "hkey_current_user\\software\\wow6432node\\policies",
   "hkey_current_user\\software\\microsoft\\windows\\currentversion\\explorer\\sessioninfo",
   "hkey_current_user\\software\\microsoft\\windows\\currentversion\\explorer\\streams",
   "hkey_current_user\\software\\microsoft\\windows\\currentversion\\explorer\\bagmru",
@@ -131,6 +134,7 @@ function isDeniedSyncKey(fullKey: string, explicitSubkeys?: string[] | null): bo
   if (explicitSubkeys && explicitSubkeys.length > 0) return false;
   for (const base of [
     "hkey_current_user\\software\\",
+    "hkey_current_user\\software\\wow6432node\\",
     "hkey_local_machine\\software\\",
     "hkey_local_machine\\software\\wow6432node\\",
   ]) {
